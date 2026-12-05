@@ -210,6 +210,7 @@
   .flavor-orbit--two {
     width: min(72%, 490px);
     border-color: rgb(255 243 223 / 13%);
+    transform: rotateX(65deg) rotateZ(-20deg);
   }
   
   .flavor-orbit__particle {
@@ -659,48 +660,4 @@
 }
 @media (hover: none) and (pointer: coarse) {
   .flavor-product__tilt { transform-style: flat; }
-}
-/* Desktop: preserve the original hero title scale */
-@media (min-width: 701px) {
-  .flavor-panel {
-    padding-top: 105px;
-    padding-bottom: 65px;
-  }
-
-  .flavor-copy {
-    padding-top: 0;
-  }
-
-  .experience-title {
-    font-size: clamp(64px, 8.2vw, 116px);
-  }
-
-  .experience-flavor-info {
-    margin-top: 18px;
-  }
-
-  .flavor-description {
-    margin-top: 8px;
-    line-height: 1.65;
-  }
-
-  .experience-action {
-    margin-top: 15px;
-  }
-}
-
-/* Only compact the layout on shorter desktop screens */
-@media (min-width: 701px) and (max-height: 760px) {
-  .experience-title {
-    font-size: clamp(58px, 7.2vw, 96px);
-  }
-
-  .flavor-panel {
-    padding-top: 95px;
-    padding-bottom: 55px;
-  }
-
-  .experience-flavor-info {
-    margin-top: 14px;
-  }
 }

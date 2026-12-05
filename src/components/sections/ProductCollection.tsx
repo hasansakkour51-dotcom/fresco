@@ -53,7 +53,10 @@ export default function ProductCollection() {
       <div className="collection-container">
         <header className="collection-header">
           <div className="collection-heading-group">
-            
+            <span className="collection-eyebrow">
+              A WORLD OF FRESH FLAVOR
+            </span>
+
             <h2 className="collection-heading">
               MEET YOUR
               <br />

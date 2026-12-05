@@ -66,12 +66,7 @@ const flavors = [
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const pointerFrameRef = useRef<number | null>(null);
-
-  const pointerEventRef = useRef<{
-    x: number;
-    y: number;
-    target: HTMLElement;
-  } | null>(null);
+  const pointerEventRef = useRef<{ x: number; y: number; target: HTMLElement } | null>(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -136,14 +131,17 @@ export default function Hero() {
           trigger: section,
           start: "top 70%",
           end: "bottom 30%",
-          onEnter: () => updateNavbarTheme("pomegranate"),
-          onEnterBack: () => updateNavbarTheme("pomegranate"),
+
+          onEnter: () =>
+            updateNavbarTheme("pomegranate"),
+
+          onEnterBack: () =>
+            updateNavbarTheme("pomegranate"),
         });
 
         return;
       }
 
-      // First flavor intro
       const intro = gsap.timeline({
         defaults: {
           ease: "power3.out",
@@ -151,6 +149,11 @@ export default function Hero() {
       });
 
       intro
+        .from(firstPanel.querySelector(".experience-eyebrow"), {
+          y: 25,
+          opacity: 0,
+          duration: 0.8,
+        })
         .from(
           firstPanel.querySelectorAll(".experience-title-line"),
           {
@@ -158,7 +161,8 @@ export default function Hero() {
             opacity: 0,
             duration: 1,
             stagger: 0.12,
-          }
+          },
+          "-=0.35"
         )
         .from(
           [
@@ -185,52 +189,43 @@ export default function Hero() {
           "-=1"
         );
 
-      // Independent continuous animations for all flavors
-      panels.forEach((panel) => {
-        const orbitOne = panel.querySelector(".flavor-orbit--one");
-        const orbitTwo = panel.querySelector(".flavor-orbit--two");
-        const productImage = panel.querySelector(".flavor-product__image");
+      const ambientTweens = [
+        gsap.to(section.querySelectorAll(".flavor-orbit--one"), {
+          rotate: 360,
+          duration: 35,
+          repeat: -1,
+          ease: "none",
+          paused: true,
+        }),
+        gsap.to(section.querySelectorAll(".flavor-orbit--two"), {
+          rotate: -360,
+          duration: 27,
+          repeat: -1,
+          ease: "none",
+          paused: true,
+        }),
+        gsap.to(section.querySelectorAll(".flavor-product__image"), {
+          y: -13,
+          duration: 3,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          paused: true,
+        }),
+      ];
 
-        if (orbitOne) {
-          gsap.set(orbitOne, {
-            rotation: 0,
-          });
+      ambientTweens.forEach((tween) => tween.play());
 
-          gsap.to(orbitOne, {
-            rotation: 360,
-            duration: 35,
-            repeat: -1,
-            ease: "none",
-          });
-        }
-
-        if (orbitTwo) {
-          gsap.set(orbitTwo, {
-            rotationX: 65,
-            rotationZ: -20,
-            transformPerspective: 900,
-          });
-
-          gsap.to(orbitTwo, {
-            rotationZ: 340,
-            duration: 27,
-            repeat: -1,
-            ease: "none",
-          });
-        }
-
-        if (productImage) {
-          gsap.to(productImage, {
-            y: -13,
-            duration: 3,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          });
-        }
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top bottom",
+        end: "bottom top",
+        onEnter: () => ambientTweens.forEach((tween) => tween.play()),
+        onEnterBack: () => ambientTweens.forEach((tween) => tween.play()),
+        onLeave: () => ambientTweens.forEach((tween) => tween.pause()),
+        onLeaveBack: () => ambientTweens.forEach((tween) => tween.pause()),
       });
 
-      // Flavor journey
       let lastActiveIndex = -1;
 
       const journey = gsap.timeline({
@@ -245,8 +240,11 @@ export default function Hero() {
           anticipatePin: 1,
           invalidateOnRefresh: true,
 
-          onEnter: () => updateNavbarTheme("pomegranate"),
-          onEnterBack: () => updateNavbarTheme("green"),
+          onEnter: () =>
+            updateNavbarTheme("pomegranate"),
+
+          onEnterBack: () =>
+            updateNavbarTheme("green"),
 
           onUpdate: () => {
             let activeIndex = 0;
@@ -264,7 +262,6 @@ export default function Hero() {
             });
 
             if (activeIndex === lastActiveIndex) return;
-
             lastActiveIndex = activeIndex;
 
             panels.forEach((panel, index) => {
@@ -277,9 +274,7 @@ export default function Hero() {
                 ".experience-action"
               );
 
-              if (action) {
-                action.tabIndex = inactive ? -1 : 0;
-              }
+              if (action) action.tabIndex = inactive ? -1 : 0;
             });
 
             updateNavbarTheme(flavors[activeIndex].id);
@@ -358,6 +353,21 @@ export default function Hero() {
             ease: "power3.out",
           },
           position + 0.08
+        );
+
+        journey.fromTo(
+          currentPanel.querySelector(".experience-eyebrow"),
+          {
+            y: 25,
+            opacity: 0,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            ease: "power3.out",
+          },
+          position + 0.1
         );
 
         journey.fromTo(
@@ -452,117 +462,57 @@ export default function Hero() {
 
     return () => {
       cancelAnimationFrame(refreshFrame);
-
-      if (pointerFrameRef.current !== null) {
-        cancelAnimationFrame(pointerFrameRef.current);
-      }
-
+      if (pointerFrameRef.current !== null) cancelAnimationFrame(pointerFrameRef.current);
       ctx.revert();
     };
   }, []);
 
-  // Mouse parallax
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== "mouse") return;
-
-    pointerEventRef.current = {
-      x: event.clientX,
-      y: event.clientY,
-      target: event.currentTarget,
-    };
-
+    pointerEventRef.current = { x: event.clientX, y: event.clientY, target: event.currentTarget };
     if (pointerFrameRef.current !== null) return;
 
     pointerFrameRef.current = window.requestAnimationFrame(() => {
       pointerFrameRef.current = null;
-
       const latest = pointerEventRef.current;
       const section = sectionRef.current;
-
       if (!latest || !section) return;
-
       const bounds = latest.target.getBoundingClientRect();
-
       if (!bounds.width || !bounds.height) return;
-
       const x = (latest.x - bounds.left) / bounds.width;
       const y = (latest.y - bounds.top) / bounds.height;
-
-      const panels = gsap.utils.toArray<HTMLElement>(
-        ".flavor-panel",
-        section
-      );
-
-      const activePanel = panels.reduce<HTMLElement | null>(
-        (active, panel) => {
-          const opacity = Number(gsap.getProperty(panel, "opacity"));
-
-          const activeOpacity = active
-            ? Number(gsap.getProperty(active, "opacity"))
-            : 0.5;
-
-          return opacity > activeOpacity ? panel : active;
-        },
-        null
-      );
-
+      const panels = gsap.utils.toArray<HTMLElement>(".flavor-panel", section);
+      const activePanel = panels.reduce<HTMLElement | null>((active, panel) => {
+        const opacity = Number(gsap.getProperty(panel, "opacity"));
+        const activeOpacity = active ? Number(gsap.getProperty(active, "opacity")) : 0.5;
+        return opacity > activeOpacity ? panel : active;
+      }, null);
       if (!activePanel) return;
-
       gsap.to(activePanel.querySelector(".flavor-product__tilt"), {
-        rotateY: (x - 0.5) * 13,
-        rotateX: (y - 0.5) * -10,
-        duration: 0.9,
-        ease: "power3.out",
-        overwrite: "auto",
+        rotateY: (x - 0.5) * 13, rotateX: (y - 0.5) * -10,
+        duration: 0.9, ease: "power3.out", overwrite: "auto",
       });
-
       gsap.to(activePanel.querySelector(".flavor-depth"), {
-        x: (x - 0.5) * -22,
-        y: (y - 0.5) * -16,
-        duration: 1,
-        ease: "power3.out",
-        overwrite: "auto",
+        x: (x - 0.5) * -22, y: (y - 0.5) * -16,
+        duration: 1, ease: "power3.out", overwrite: "auto",
       });
-
-      gsap.to(
-        activePanel.querySelectorAll(".flavor-orbit__particle"),
-        {
-          x: (x - 0.5) * -18,
-          y: (y - 0.5) * -14,
-          duration: 1.2,
-          ease: "power3.out",
-          overwrite: "auto",
-        }
-      );
+      gsap.to(activePanel.querySelectorAll(".flavor-orbit"), {
+        x: (x - 0.5) * -18, y: (y - 0.5) * -14,
+        duration: 1.2, ease: "power3.out", overwrite: "auto",
+      });
     });
   };
 
   const handlePointerLeave = () => {
-    if (pointerFrameRef.current !== null) {
-      cancelAnimationFrame(pointerFrameRef.current);
-    }
-
+    if (pointerFrameRef.current !== null) cancelAnimationFrame(pointerFrameRef.current);
     pointerFrameRef.current = null;
     pointerEventRef.current = null;
-
     const section = sectionRef.current;
-
     if (!section) return;
-
-    gsap.to(
-      section.querySelectorAll(
-        ".flavor-product__tilt, .flavor-depth, .flavor-orbit__particle"
-      ),
-      {
-        x: 0,
-        y: 0,
-        rotateX: 0,
-        rotateY: 0,
-        duration: 1,
-        ease: "power3.out",
-        overwrite: "auto",
-      }
-    );
+    gsap.to(section.querySelectorAll(".flavor-product__tilt, .flavor-depth, .flavor-orbit"), {
+      x: 0, y: 0, rotateX: 0, rotateY: 0,
+      duration: 1, ease: "power3.out", overwrite: "auto",
+    });
   };
 
   return (
@@ -596,6 +546,13 @@ export default function Hero() {
             <div className="flavor-grain" />
 
             <div className="flavor-copy">
+              <div className="experience-eyebrow">
+                <span className="experience-eyebrow__dot" />
+                FRESHNESS, REDEFINED
+                <span className="experience-eyebrow__line" />
+                EST. 2026
+              </div>
+
               <div className="experience-intro">
                 <HeadingTag className="experience-title">
                   {flavor.title.map((line, lineIndex) => (
@@ -606,11 +563,8 @@ export default function Hero() {
                       }`}
                     >
                       {line}
-
                       {lineIndex === 3 && (
-                        <span className="experience-title-period">
-                          .
-                        </span>
+                        <span className="experience-title-period">.</span>
                       )}
                     </span>
                   ))}
@@ -668,7 +622,6 @@ export default function Hero() {
               <div className="flavor-product-caption">
                 <span>{flavor.number}</span>
                 <i />
-
                 <div>
                   <small>{flavor.note}</small>
                   <strong>{flavor.name}</strong>

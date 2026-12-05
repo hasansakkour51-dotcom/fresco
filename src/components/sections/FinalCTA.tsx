@@ -116,7 +116,10 @@ export default function FinalCTA() {
 
       <div className="final-cta-container">
         <div className="final-cta-content">
-        
+          <span className="final-cta-eyebrow">
+            YOUR NEXT FRESH MOMENT STARTS HERE
+          </span>
+
           <h2 className="final-cta-heading">
             MAKE EVERY
             <br />

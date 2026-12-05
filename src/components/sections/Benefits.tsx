@@ -50,7 +50,9 @@ export default function Benefits() {
 
         <div className="benefits-content">
           <div className="benefits-copy">
-            
+            <span className="benefits-kicker">
+              MORE THAN JUST JUICE
+            </span>
 
             <h2 className="benefits-heading">
               GOODNESS

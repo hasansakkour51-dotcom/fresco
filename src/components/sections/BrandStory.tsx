@@ -348,7 +348,11 @@ export default function BrandStory() {
         <div className="story-layout">
           <div className="story-content">
             <div className="story-heading">
-              
+              <span className="story-kicker">
+                <span className="story-kicker-line" />
+                OUR STORY
+              </span>
+
               <h2>
                 GOODNESS
                 <br />

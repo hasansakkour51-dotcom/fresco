@@ -1,6 +1,4 @@
 import Navbar from "@/components/layout/Navbar";
-import Preloader from "@/components/layout/Preloader";
-
 import Hero from "@/components/sections/Hero";
 import BrandStory from "@/components/sections/BrandStory";
 import Benefits from "@/components/sections/Benefits";
@@ -11,7 +9,6 @@ import FinalCTA from "@/components/sections/FinalCTA";
 export default function Home() {
   return (
     <>
-      <Preloader />
       <Navbar />
 
       <main id="main-content">

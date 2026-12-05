@@ -42,7 +42,10 @@ export default function BrandExperience() {
 
         <div className="experience-layout">
           <div className="experience-copy-column">
-          
+            <span className="brand-experience-eyebrow">
+              FIND YOUR FRESH
+            </span>
+
             <h2 className="experience-heading">
               A LITTLE MORE
               <br />
