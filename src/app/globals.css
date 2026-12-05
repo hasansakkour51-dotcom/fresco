@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+
+:root {
+  --background: #fff3df;
+  --foreground: #180d19;
+
+  --primary: #b91f42;
+  --citrus: #ff8a24;
+  --lime: #b6d957;
+  --cream: #fff3df;
+  --dark: #180d19;
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --container-width: 1440px;
+  --page-gutter: clamp(20px, 5vw, 88px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 16px;
+  transform: translateY(-160%);
+  border-radius: 3px;
+  background: var(--cream);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--cream);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(
+    100% - (var(--page-gutter) * 2),
+    var(--container-width)
+  );
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: clamp(80px, 10vw, 150px);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.dark-section {
+  background: var(--dark);
+  color: var(--cream);
+}
+
+.light-section {
+  background: var(--cream);
+  color: var(--dark);
+}
+
+.flavor-pomegranate {
+  --flavor-color: #b91f42;
+  --flavor-background: #180d19;
+}
+
+.flavor-citrus {
+  --flavor-color: #ff8a24;
+  --flavor-background: #f9e4c8;
+}
+
+.flavor-green {
+  --flavor-color: #b6d957;
+  --flavor-background: #18251a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
