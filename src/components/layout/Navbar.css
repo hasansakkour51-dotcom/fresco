@@ -1,0 +1,443 @@
+
+/* =========================================
+   FRESCO — Adaptive Glass Navigation
+========================================= */
+
+.fresco-navbar {
+  --navbar-background: rgb(35 12 25 / 93%);
+  --navbar-text: #fff3df;
+  --navbar-muted: rgb(255 243 223 / 75%);
+  --navbar-accent: #ff8a24;
+  --navbar-border: rgb(255 243 223 / 14%);
+  --navbar-cta-hover-bg: #fff3df;
+  --navbar-cta-hover-text: #180d19;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+
+  color: var(--navbar-text);
+  background: var(--navbar-background);
+  border-bottom: 1px solid var(--navbar-border);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition:
+    background 0.55s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.fresco-navbar.is-scrolled {
+  box-shadow: 0 8px 30px rgb(0 0 0 / 12%);
+}
+
+/* =========================================
+   HERO — DARK FLAVOR THEMES
+========================================= */
+
+html[data-navbar-theme="pomegranate"] .fresco-navbar {
+  --navbar-background: rgb(35 12 25 / 93%);
+  --navbar-text: #fff3df;
+  --navbar-muted: rgb(255 243 223 / 75%);
+  --navbar-accent: #ff8a24;
+  --navbar-border: rgb(255 243 223 / 14%);
+}
+
+html[data-navbar-theme="citrus"] .fresco-navbar {
+  --navbar-background: rgb(40 23 14 / 94%);
+  --navbar-text: #fff3df;
+  --navbar-muted: rgb(255 243 223 / 75%);
+  --navbar-accent: #ffd18b;
+  --navbar-border: rgb(255 209 139 / 18%);
+}
+
+html[data-navbar-theme="green"] .fresco-navbar {
+  --navbar-background: rgb(20 32 24 / 95%);
+  --navbar-text: #fff3df;
+  --navbar-muted: rgb(255 243 223 / 75%);
+  --navbar-accent: #b6d957;
+  --navbar-border: rgb(182 217 87 / 18%);
+}
+
+/* =========================================
+   LIGHT SECTIONS — BRAND STORY
+========================================= */
+
+html[data-navbar-theme="story-pomegranate"] .fresco-navbar,
+html[data-navbar-theme="collection-pomegranate"] .fresco-navbar {
+  --navbar-background: rgb(255 243 223 / 94%);
+  --navbar-text: #180d19;
+  --navbar-muted: rgb(24 13 25 / 68%);
+  --navbar-accent: #b91f42;
+  --navbar-border: rgb(24 13 25 / 13%);
+  --navbar-cta-hover-bg: #180d19;
+  --navbar-cta-hover-text: #fff3df;
+}
+
+html[data-navbar-theme="story-citrus"] .fresco-navbar,
+html[data-navbar-theme="collection-citrus"] .fresco-navbar {
+  --navbar-background: rgb(255 243 223 / 94%);
+  --navbar-text: #180d19;
+  --navbar-muted: rgb(24 13 25 / 68%);
+  --navbar-accent: #e97820;
+  --navbar-border: rgb(24 13 25 / 13%);
+  --navbar-cta-hover-bg: #180d19;
+  --navbar-cta-hover-text: #fff3df;
+}
+
+html[data-navbar-theme="story-green"] .fresco-navbar,
+html[data-navbar-theme="collection-green"] .fresco-navbar {
+  --navbar-background: rgb(255 243 223 / 94%);
+  --navbar-text: #180d19;
+  --navbar-muted: rgb(24 13 25 / 68%);
+  --navbar-accent: #63852c;
+  --navbar-border: rgb(24 13 25 / 13%);
+  --navbar-cta-hover-bg: #180d19;
+  --navbar-cta-hover-text: #fff3df;
+}
+/* =========================================
+   DARK SECTIONS — BENEFITS & EXPERIENCE
+========================================= */
+
+html[data-navbar-theme="benefits"] .fresco-navbar,
+html[data-navbar-theme="experience"] .fresco-navbar,
+html[data-navbar-theme="final-cta"] .fresco-navbar {
+  --navbar-background: rgb(24 13 25 / 94%);
+  --navbar-text: #fff3df;
+  --navbar-muted: rgb(255 243 223 / 72%);
+  --navbar-accent: #b6d957;
+  --navbar-border: rgb(255 243 223 / 14%);
+  --navbar-cta-hover-bg: #b6d957;
+  --navbar-cta-hover-text: #180d19;
+}
+/* Inner container */
+
+.fresco-navbar__inner {
+  position: relative;
+  z-index: 103;
+
+  width: min(
+    100% - (var(--page-gutter) * 2),
+    1600px
+  );
+
+  height: 88px;
+  margin-inline: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--navbar-border);
+
+  transition: border-color 0.4s ease;
+}
+
+.fresco-navbar.is-scrolled .fresco-navbar__inner {
+  border-bottom-color: transparent;
+}
+
+/* Logo */
+
+.fresco-logo {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--navbar-text);
+
+  transition:
+    color 0.4s ease,
+    opacity 0.3s ease;
+}
+
+.fresco-logo:hover {
+  opacity: 0.85;
+}
+
+.fresco-logo span {
+  color: var(--navbar-accent);
+  transition: color 0.4s ease;
+}
+
+/* Desktop links */
+
+.fresco-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.fresco-navbar__links a {
+  position: relative;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15px;
+
+  color: var(--navbar-muted);
+
+  transition:
+    color 0.4s ease,
+    opacity 0.3s ease;
+}
+
+.fresco-navbar__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--navbar-accent);
+
+  transition:
+    width 0.3s ease,
+    background 0.4s ease;
+}
+
+.fresco-navbar__links a:hover {
+  color: var(--navbar-text);
+}
+
+.fresco-navbar__links a:hover::after {
+  width: 100%;
+}
+
+/* Desktop CTA */
+
+.fresco-navbar__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  padding: 13px 19px;
+
+  border: 1px solid var(--navbar-border);
+  border-radius: 100px;
+
+  color: var(--navbar-text);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.4s ease,
+    transform 0.3s ease;
+}
+
+.fresco-navbar__cta:hover {
+  background: var(--navbar-cta-hover-bg);
+  color: var(--navbar-cta-hover-text);
+  border-color: var(--navbar-cta-hover-bg);
+  transform: translateY(-2px);
+}
+
+/* Mobile toggle */
+
+.fresco-navbar__toggle {
+  display: none;
+
+  width: 46px;
+  height: 46px;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--navbar-border);
+  border-radius: 50%;
+
+  color: var(--navbar-text);
+  background: rgb(255 243 223 / 4%);
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.3s ease;
+}
+
+.fresco-navbar__toggle:hover {
+  background: rgb(255 243 223 / 10%);
+  transform: scale(1.04);
+}
+
+/* Skip link */
+
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+
+  padding: 10px 16px;
+
+  border-radius: 8px;
+
+  color: var(--dark);
+  background: var(--cream);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* =========================================
+   Mobile Navigation
+========================================= */
+
+.fresco-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .fresco-navbar__inner {
+    height: 78px;
+  }
+
+  .fresco-navbar__links,
+  .fresco-navbar__cta {
+    display: none;
+  }
+
+  .fresco-navbar__toggle {
+    display: flex;
+  }
+
+  .fresco-mobile-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 101;
+
+    width: 100%;
+    min-height: 100svh;
+
+    padding:
+      115px
+      var(--page-gutter)
+      50px;
+
+    display: block;
+
+    background: var(--dark);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    clip-path: inset(0 0 100% 0);
+
+    transition:
+      clip-path 0.65s cubic-bezier(0.76, 0, 0.24, 1),
+      opacity 0.35s ease,
+      visibility 0.65s;
+  }
+
+  .fresco-mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    clip-path: inset(0 0 0 0);
+  }
+
+  .fresco-mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fresco-mobile-menu nav > a:not(.fresco-mobile-menu__cta) {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 19px 0;
+
+    border-bottom: 1px solid rgb(255 243 223 / 15%);
+
+    font-family: var(--font-display);
+    font-size: clamp(27px, 7vw, 38px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+
+    color: var(--cream);
+
+    transform: translateY(15px);
+    opacity: 0;
+
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s ease;
+  }
+
+  .fresco-mobile-menu.is-open nav > a {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .fresco-mobile-menu nav > a span {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+
+    color: var(--citrus);
+  }
+
+  .fresco-mobile-menu__cta {
+    margin-top: 35px;
+    padding: 19px 22px;
+
+    border-radius: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--primary);
+    color: var(--cream);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .fresco-mobile-menu__cta:hover {
+    background: #a51939;
+    transform: translateY(-2px);
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .fresco-navbar,
+  .fresco-navbar *,
+  .fresco-mobile-menu,
+  .fresco-mobile-menu a {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 850px) { .fresco-navbar { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } }

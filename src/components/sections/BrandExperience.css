@@ -1,0 +1,364 @@
+
+.experience-section {
+    position: relative;
+    z-index: 5;
+    padding: clamp(90px, 10vw, 145px) var(--page-gutter);
+    overflow: hidden;
+    color: #fff3df;
+    background: #180d19;
+  }
+  
+  .experience-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  
+  .brand-experience-topline,
+  .experience-bottomline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: rgba(255, 243, 223, 0.48);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+  }
+  
+  .brand-experience-topline {
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 243, 223, 0.14);
+  }
+  
+  .experience-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(45px, 8vw, 120px);
+    padding-block: clamp(65px, 8vw, 110px);
+  }
+  
+  .experience-copy-column {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .brand-experience-eyebrow {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #b6d957;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+  
+  .experience-heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6.2vw, 88px);
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.075em;
+  }
+  
+  .experience-heading span {
+    color: #b6d957;
+  }
+  
+  .experience-copy {
+    max-width: 430px;
+    margin: 27px 0 0;
+    color: rgba(255, 243, 223, 0.65);
+    font-size: 13px;
+    line-height: 1.95;
+  }
+  
+  .experience-link {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 30px;
+    padding: 14px 19px;
+    border: 1px solid rgba(182, 217, 87, 0.65);
+    border-radius: 2px;
+    color: #b6d957;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    transition:
+      color 0.3s ease,
+      background 0.3s ease,
+      gap 0.3s ease;
+  }
+  
+  .experience-link:hover {
+    gap: 30px;
+    color: #180d19;
+    background: #b6d957;
+  }
+  
+  .experience-rituals {
+    display: grid;
+    gap: 20px;
+    max-width: 440px;
+    margin-top: 48px;
+  }
+  
+  .experience-ritual {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 243, 223, 0.14);
+  }
+  
+  .experience-ritual-icon {
+    width: 37px;
+    height: 37px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(182, 217, 87, 0.35);
+    border-radius: 50%;
+    color: #b6d957;
+  }
+  
+  .experience-ritual-text span {
+    color: #b6d957;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+  
+  .experience-ritual-text p {
+    margin: 7px 0 0;
+    color: rgba(255, 243, 223, 0.55);
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  
+  .experience-visual {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+  }
+  
+  .experience-visual-backdrop {
+    position: absolute;
+    z-index: -2;
+    width: min(90%, 570px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(182, 217, 87, 0.17) 0%,
+      rgba(182, 217, 87, 0.06) 45%,
+      transparent 72%
+    );
+  }
+  
+  .experience-orbit {
+    position: absolute;
+    z-index: -1;
+    width: min(90%, 570px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(182, 217, 87, 0.16);
+    border-radius: 50%;
+  }
+  
+  .experience-orbit-one {
+    transform: scale(1);
+  }
+  
+  .experience-orbit-two {
+    width: min(72%, 450px);
+    border-color: rgba(255, 243, 223, 0.12);
+  }
+  
+  .experience-visual-main {
+    position: relative;
+    width: min(78%, 480px);
+    height: 590px;
+    filter: drop-shadow(0 30px 35px rgba(0, 0, 0, 0.25));
+  }
+  
+  .experience-image {
+    object-fit: contain;
+  }
+  
+  .experience-visual-secondary {
+    position: absolute;
+    right: -2%;
+    bottom: 9%;
+    width: 36%;
+    height: 260px;
+    filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.28));
+  }
+  
+  .experience-visual-caption,
+  .experience-visual-index {
+    position: absolute;
+    color: rgba(255, 243, 223, 0.48);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+  }
+  
+  .experience-visual-caption {
+    left: 0;
+    bottom: 7%;
+  }
+  
+  .experience-visual-index {
+    top: 8%;
+    right: 3%;
+    color: #b6d957;
+  }
+  
+  .experience-bottomline {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 243, 223, 0.14);
+  }
+  
+  .experience-bottomline span:last-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #b6d957;
+  }
+  
+  @media (max-width: 1050px) {
+    .experience-layout {
+      grid-template-columns: 1fr 0.9fr;
+      gap: 35px;
+    }
+  
+    .experience-visual {
+      min-height: 540px;
+    }
+  
+    .experience-visual-main {
+      height: 490px;
+    }
+  
+    .experience-visual-secondary {
+      height: 210px;
+    }
+  
+    .experience-heading {
+      font-size: clamp(48px, 6vw, 70px);
+    }
+  }
+  
+  @media (max-width: 700px) {
+    .experience-section {
+      padding: 85px 20px;
+    }
+  
+    .brand-experience-topline,
+    .experience-bottomline {
+      font-size: 7px;
+      letter-spacing: 0.1em;
+    }
+  
+    .brand-experience-topline span:last-child {
+      text-align: right;
+    }
+  
+    .experience-layout {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding-block: 55px;
+    }
+  
+    .brand-experience-eyebrow {
+      margin-bottom: 18px;
+      font-size: 9px;
+    }
+  
+    .experience-heading {
+      font-size: clamp(48px, 12.5vw, 72px);
+    }
+  
+    .experience-copy {
+      max-width: 350px;
+      margin-top: 19px;
+      font-size: 12px;
+    }
+  
+    .experience-link {
+      margin-top: 23px;
+    }
+  
+    .experience-rituals {
+      gap: 15px;
+      margin-top: 35px;
+    }
+  
+    .experience-ritual {
+      gap: 12px;
+      padding-top: 14px;
+    }
+  
+    .experience-visual {
+      min-height: 430px;
+      margin-top: 5px;
+    }
+  
+    .experience-visual-main {
+      width: 78%;
+      height: 410px;
+    }
+  
+    .experience-visual-secondary {
+      right: 0;
+      bottom: 8%;
+      width: 34%;
+      height: 170px;
+    }
+  
+    .experience-visual-caption {
+      left: 0;
+      bottom: 2%;
+      font-size: 7px;
+    }
+  
+    .experience-visual-index {
+      top: 4%;
+      right: 2%;
+    }
+  
+    .experience-bottomline {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 11px;
+    }
+  }
+  
+  @media (max-width: 380px) {
+    .experience-section {
+      padding-inline: 15px;
+    }
+  
+    .experience-heading {
+      font-size: 46px;
+    }
+  
+    .experience-visual {
+      min-height: 370px;
+    }
+  
+    .experience-visual-main {
+      height: 350px;
+    }
+  
+    .experience-visual-secondary {
+      height: 140px;
+    }
+  }
+  

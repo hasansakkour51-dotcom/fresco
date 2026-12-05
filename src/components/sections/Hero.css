@@ -1,0 +1,706 @@
+
+.fresco-experience {
+    --experience-gutter: clamp(22px, 6vw, 100px);
+  
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 650px;
+    overflow: hidden;
+    isolation: isolate;
+    perspective: 1400px;
+    background: #180d19;
+    color: var(--cream);
+  }
+  
+  .experience-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: #180d19;
+  }
+  
+  .flavor-panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    overflow: hidden;
+    padding: 125px var(--experience-gutter) 90px;
+    background: var(--flavor-background);
+    color: var(--cream);
+    visibility: hidden;
+    opacity: 0;
+    transform-origin: center;
+    will-change: opacity, transform;
+  }
+  
+  .flavor-panel--pomegranate {
+    visibility: visible;
+    opacity: 1;
+  }
+  
+  .flavor-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse at 72% 48%,
+        color-mix(in srgb, var(--flavor-color) 38%, transparent),
+        transparent 42%
+      ),
+      radial-gradient(
+        ellipse at 90% 90%,
+        color-mix(in srgb, var(--flavor-accent) 12%, transparent),
+        transparent 35%
+      );
+  }
+  
+  .flavor-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    opacity: 0.1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+  }
+  
+  .flavor-copy {
+    position: relative;
+    z-index: 5;
+    max-width: 650px;
+    align-self: center;
+    padding-top: 20px;
+  }
+  
+  .experience-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 34px;
+    color: rgb(255 243 223 / 68%);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+  
+  .experience-eyebrow__dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--flavor-accent);
+    box-shadow: 0 0 14px var(--flavor-accent);
+  }
+  
+  .experience-eyebrow__line {
+    width: 35px;
+    height: 1px;
+    background: rgb(255 243 223 / 35%);
+  }
+  
+  .experience-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(64px, 8.2vw, 116px);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.085em;
+  }
+  
+  .experience-title-line {
+    display: block;
+    width: fit-content;
+  }
+  
+  .experience-title-line.is-accent {
+    color: var(--flavor-accent);
+  }
+  
+  .experience-title-period {
+    color: var(--cream);
+  }
+  
+  .experience-flavor-info {
+    margin-top: 30px;
+  }
+  
+  .flavor-subtitle {
+    display: inline-block;
+    color: var(--flavor-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+  }
+  
+  .flavor-description {
+    max-width: 400px;
+    margin: 14px 0 0;
+    color: rgb(255 243 223 / 70%);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  
+  .experience-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 27px;
+    padding: 16px 21px;
+    border: 1px solid rgb(255 243 223 / 30%);
+    border-radius: 100px;
+    background: var(--flavor-color);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    transition:
+      transform 0.3s ease,
+      background 0.3s ease;
+  }
+  
+  .experience-action:hover {
+    transform: translateY(-4px);
+    background: var(--flavor-accent);
+    color: #180d19;
+  }
+  
+  /* Product stage */
+  
+  .flavor-visual {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    perspective: 1300px;
+    transform-style: preserve-3d;
+  }
+  
+  .flavor-halo {
+    position: absolute;
+    width: min(80%, 590px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--flavor-color);
+    opacity: 0.12;
+    filter: blur(80px);
+    transform: translateZ(-70px);
+  }
+  
+  .flavor-orbit {
+    position: absolute;
+    width: min(92%, 650px);
+    aspect-ratio: 1;
+    border: 1px solid rgb(255 243 223 / 15%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  
+  .flavor-orbit--one {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--flavor-accent) 38%, transparent);
+  }
+  
+  .flavor-orbit--two {
+    width: min(72%, 490px);
+    border-color: rgb(255 243 223 / 13%);
+  }
+  
+  .flavor-orbit__particle {
+    position: absolute;
+    top: 12%;
+    left: 21%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--flavor-accent);
+    box-shadow: 0 0 24px var(--flavor-accent);
+  }
+  
+  .flavor-orbit__particle--small {
+    top: 50%;
+    left: -5px;
+    width: 8px;
+    height: 8px;
+    background: var(--flavor-color);
+  }
+  
+  .flavor-depth {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  
+  .flavor-product {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-height: 690px;
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+  }
+  
+  .flavor-product__tilt {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  
+  .flavor-product__image-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-height: 690px;
+    transform: translateZ(45px);
+  }
+  
+  .flavor-product__image {
+    object-fit: contain;
+    filter: drop-shadow(0 35px 50px rgb(0 0 0 / 38%));
+    will-change: transform;
+  }
+  
+  .flavor-product-caption {
+    position: absolute;
+    right: 0;
+    bottom: 8%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .flavor-product-caption > span {
+    color: var(--flavor-accent);
+    font-family: var(--font-display);
+    font-size: 43px;
+    font-weight: 700;
+    letter-spacing: -3px;
+  }
+  
+  .flavor-product-caption i {
+    width: 1px;
+    height: 38px;
+    background: rgb(255 243 223 / 35%);
+  }
+  
+  .flavor-product-caption div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .flavor-product-caption small {
+    color: rgb(255 243 223 / 55%);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+  }
+  
+  .flavor-product-caption strong {
+    color: var(--cream);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  
+  .flavor-bottom-line {
+    position: absolute;
+    bottom: 25px;
+    left: var(--experience-gutter);
+    right: var(--experience-gutter);
+    z-index: 6;
+    display: flex;
+    justify-content: space-between;
+    color: rgb(255 243 223 / 45%);
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+  
+  /* Top brand line */
+  
+  .experience-topline {
+    position: absolute;
+    top: 112px;
+    left: var(--experience-gutter);
+    right: var(--experience-gutter);
+    z-index: 10;
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+  
+  .experience-brand {
+    display: none;
+  }
+  
+  .experience-topline-note {
+    color: rgb(255 243 223 / 45%);
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+  
+  /* Scroll progress */
+  
+  .flavor-progress {
+    position: absolute;
+    top: 50%;
+    right: clamp(22px, 3.5vw, 55px);
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transform: translateY(-50%);
+  }
+  
+  .flavor-progress__track {
+    position: relative;
+    width: 2px;
+    height: 115px;
+    overflow: hidden;
+    background: rgb(255 243 223 / 22%);
+  }
+  
+  .flavor-progress__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  
+  .flavor-progress__labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 125px;
+    color: rgb(255 243 223 / 55%);
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  
+  /* Scroll indicator */
+  
+  .experience-scroll-cue {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    color: rgb(255 243 223 / 65%);
+    font-size: 9px;
+    letter-spacing: 2px;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  
+  .experience-scroll-icon {
+    width: 34px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(255 243 223 / 45%);
+    border-radius: 100px;
+    animation: scroll-cue 1.7s ease-in-out infinite;
+  }
+  
+  @keyframes scroll-cue {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(7px);
+    }
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 1000px) {
+    .flavor-panel {
+      grid-template-columns: 1fr 0.95fr;
+    }
+  
+    .experience-title {
+      font-size: clamp(60px, 8.5vw, 90px);
+    }
+  
+    .flavor-product-caption {
+      right: 5px;
+    }
+  
+    .flavor-progress {
+      right: 18px;
+    }
+  }
+  
+  @media (max-width: 700px) {
+    .fresco-experience {
+      min-height: 600px;
+    }
+  
+    .flavor-panel {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      align-content: start;
+      padding: 125px 24px 85px;
+    }
+  
+    .flavor-copy {
+      z-index: 5;
+      padding-top: 0;
+    }
+  
+    .experience-eyebrow {
+      gap: 8px;
+      margin-bottom: 22px;
+      font-size: 8px;
+      letter-spacing: 1.3px;
+    }
+  
+    .experience-eyebrow__line {
+      width: 20px;
+    }
+  
+    .experience-title {
+      font-size: clamp(57px, 13.5vw, 88px);
+    }
+  
+    .experience-flavor-info {
+      margin-top: 18px;
+    }
+  
+    .flavor-description {
+      max-width: 330px;
+      margin-top: 9px;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+  
+    .experience-action {
+      margin-top: 15px;
+      padding: 12px 17px;
+      font-size: 11px;
+    }
+  
+    .flavor-visual {
+      position: absolute;
+      top: 34%;
+      right: -3%;
+      bottom: 5%;
+      left: 20%;
+      height: auto;
+      opacity: 0.95;
+    }
+  
+    .flavor-product {
+      max-height: 430px;
+    }
+  
+    .flavor-product__image-wrap {
+      max-height: 430px;
+    }
+  
+    .flavor-orbit--one {
+      width: 100%;
+    }
+  
+    .flavor-orbit--two {
+      width: 72%;
+    }
+  
+    .flavor-product-caption {
+      right: 12px;
+      bottom: 7%;
+      gap: 9px;
+    }
+  
+    .flavor-product-caption > span {
+      font-size: 30px;
+    }
+  
+    .flavor-product-caption i {
+      height: 28px;
+    }
+  
+    .flavor-product-caption small {
+      font-size: 7px;
+    }
+  
+    .flavor-product-caption strong {
+      font-size: 9px;
+    }
+  
+    .flavor-progress {
+      top: auto;
+      right: 22px;
+      bottom: 105px;
+      transform: none;
+    }
+  
+    .flavor-progress__track {
+      height: 75px;
+    }
+  
+    .flavor-progress__labels {
+      height: 85px;
+      font-size: 8px;
+    }
+  
+    .flavor-bottom-line {
+      bottom: 22px;
+      font-size: 7px;
+      letter-spacing: 1px;
+    }
+  
+    .experience-topline {
+      top: 96px;
+    }
+  
+    .experience-topline-note {
+      font-size: 7px;
+    }
+  
+    .experience-scroll-cue {
+      bottom: 66px;
+      left: 27px;
+      flex-direction: row;
+      gap: 8px;
+      transform: none;
+      font-size: 7px;
+    }
+  
+    .experience-scroll-icon {
+      width: 28px;
+      height: 35px;
+    }
+  }
+  
+  @media (max-width: 390px) {
+    .experience-title {
+      font-size: 55px;
+    }
+  
+    .flavor-visual {
+      top: 39%;
+      left: 16%;
+    }
+  
+    .flavor-description {
+      max-width: 290px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .experience-scroll-icon {
+      animation: none;
+    }
+  
+    .experience-action {
+      transition: none;
+    }
+  }
+  
+
+/* Reduced-motion fallback: keep every flavor available without pinning or transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .fresco-experience {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    perspective: none;
+  }
+
+  .flavor-panel {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
+    height: auto;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .flavor-progress,
+  .experience-scroll-cue {
+    display: none !important;
+  }
+
+  .flavor-orbit,
+  .flavor-product__tilt,
+  .flavor-depth {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* Mobile rendering budget: preserve the visual language with cheaper effects. */
+@media (max-width: 700px) {
+  .flavor-halo { filter: blur(48px); }
+  .flavor-product__image { filter: drop-shadow(0 18px 26px rgb(0 0 0 / 30%)); }
+  .flavor-orbit, .flavor-depth, .flavor-product__tilt, .flavor-product__image { will-change: auto; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .flavor-product__tilt { transform-style: flat; }
+}
+/* Desktop: preserve the original hero title scale */
+@media (min-width: 701px) {
+  .flavor-panel {
+    padding-top: 105px;
+    padding-bottom: 65px;
+  }
+
+  .flavor-copy {
+    padding-top: 0;
+  }
+
+  .experience-title {
+    font-size: clamp(64px, 8.2vw, 116px);
+  }
+
+  .experience-flavor-info {
+    margin-top: 18px;
+  }
+
+  .flavor-description {
+    margin-top: 8px;
+    line-height: 1.65;
+  }
+
+  .experience-action {
+    margin-top: 15px;
+  }
+}
+
+/* Only compact the layout on shorter desktop screens */
+@media (min-width: 701px) and (max-height: 760px) {
+  .experience-title {
+    font-size: clamp(58px, 7.2vw, 96px);
+  }
+
+  .flavor-panel {
+    padding-top: 95px;
+    padding-bottom: 55px;
+  }
+
+  .experience-flavor-info {
+    margin-top: 14px;
+  }
+}
