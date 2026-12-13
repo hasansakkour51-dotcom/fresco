@@ -36,13 +36,8 @@ export default function BrandExperience() {
       <BrandExperienceMotion />
       <div className="experience-container">
         <div className="brand-experience-topline">
-<<<<<<< HEAD
         
       
-=======
-          <span>THE FRESCO EXPERIENCE</span>
-          <span>MORE THAN A MOMENT. A WAY OF LIFE.</span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         </div>
 
         <div className="experience-layout">
@@ -111,13 +106,7 @@ export default function BrandExperience() {
               />
             </div>
 
-<<<<<<< HEAD
           
-=======
-            <span className="experience-visual-caption">
-              A FRESHER WAY TO SEE THE EVERYDAY
-            </span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
 
             <span className="experience-visual-index">
               F / 05
@@ -126,13 +115,8 @@ export default function BrandExperience() {
         </div>
 
         <div className="experience-bottomline">
-<<<<<<< HEAD
    
         
-=======
-          <span>COLOR, CRAFT AND A LITTLE CHARACTER.</span>
-          <span>TAKE A FRESHER TURN <ArrowDownRight size={15} /></span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         </div>
       </div>
     </section>

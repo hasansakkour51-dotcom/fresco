@@ -1074,7 +1074,6 @@
     will-change: auto;
   }
 }
-<<<<<<< HEAD
 
 
 /* Mobile chapter navigation uses direct horizontal swipes, not scroll pinning. */
@@ -1279,5 +1278,3 @@
   .story-scroll-text-mobile { display: inline; }
   .story-scroll-text-desktop { display: none; }
 }
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005

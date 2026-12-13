@@ -2,11 +2,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-<<<<<<< HEAD
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent } from "react";
-=======
-import type { CSSProperties } from "react";
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -58,11 +54,8 @@ const chapters = [
 
 export default function BrandStory() {
   const sectionRef = useRef<HTMLElement>(null);
-<<<<<<< HEAD
   const swipeStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const mobileNavigateRef = useRef<((direction: -1 | 1) => void) | null>(null);
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -84,11 +77,7 @@ export default function BrandStory() {
 
     const mm = gsap.matchMedia();
 
-<<<<<<< HEAD
     mm.add("(min-width: 769px) and (prefers-reduced-motion: no-preference)", () => {
-=======
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       const chapterElements = gsap.utils.toArray<HTMLElement>(
         ".story-chapter",
         section
@@ -199,15 +188,12 @@ export default function BrandStory() {
 
               chapter.setAttribute("aria-hidden", String(inactive));
               chapter.inert = inactive;
-<<<<<<< HEAD
 
               if (index === activeIndex) {
                 progressItems[index]?.setAttribute("aria-current", "step");
               } else {
                 progressItems[index]?.removeAttribute("aria-current");
               }
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
             });
 
             updateNavbarTheme(chapters[activeIndex].navbarTheme);
@@ -215,7 +201,6 @@ export default function BrandStory() {
         },
       });
 
-<<<<<<< HEAD
       mobileNavigateRef.current = (direction) => {
         const trigger = timeline.scrollTrigger;
         if (!trigger) return;
@@ -235,8 +220,6 @@ export default function BrandStory() {
         });
       };
 
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       for (let index = 1; index < chapterElements.length; index++) {
         const previousChapter = chapterElements[index - 1];
         const currentChapter = chapterElements[index];
@@ -332,7 +315,6 @@ export default function BrandStory() {
       };
     });
 
-<<<<<<< HEAD
     mm.add("(max-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
       const chapterElements = gsap.utils.toArray<HTMLElement>(
         ".story-chapter",
@@ -485,8 +467,6 @@ export default function BrandStory() {
       };
     });
 
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
     mm.add("(prefers-reduced-motion: reduce)", () => {
       gsap.set(
         section.querySelectorAll(
@@ -518,16 +498,12 @@ export default function BrandStory() {
     });
 
     return () => {
-<<<<<<< HEAD
       mobileNavigateRef.current = null;
       swipeStartRef.current = null;
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       mm.revert();
     };
   }, []);
 
-<<<<<<< HEAD
   const handleSwipePointerDown = (event: PointerEvent<HTMLElement>) => {
     if (
       event.pointerType === "mouse" ||
@@ -579,14 +555,11 @@ export default function BrandStory() {
     }
   };
 
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
   return (
     <section
       className="story-section"
       id="story"
       ref={sectionRef}
-<<<<<<< HEAD
       role="region"
       aria-roledescription="carousel"
       aria-label="FRESCO brand story chapters. Use the left and right arrow keys to change chapters."
@@ -595,9 +568,6 @@ export default function BrandStory() {
       onPointerUp={handleSwipePointerUp}
       onPointerCancel={() => { swipeStartRef.current = null; }}
       onKeyDown={handleSwipeKeyDown}
-=======
-      aria-label="The FRESCO story"
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
     >
       <div className="story-stage">
         <div className="story-grain" aria-hidden="true" />
@@ -607,17 +577,9 @@ export default function BrandStory() {
             FRESCO <span>®</span>
           </span>
 
-<<<<<<< HEAD
          
 
         
-=======
-          <span className="story-topline-center">
-            THE GOODNESS BEHIND EVERY BOTTLE
-          </span>
-
-          <span className="story-estimate">EST. 2026</span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         </div>
 
         <div className="story-layout">
@@ -651,14 +613,7 @@ export default function BrandStory() {
                   </span>
 
                   <div className="story-chapter-copy">
-<<<<<<< HEAD
                
-=======
-                    <span className="story-chapter-eyebrow">
-                      {chapter.eyebrow}
-                    </span>
-
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
                     <h3>{chapter.title}</h3>
 
                     <p>{chapter.description}</p>
@@ -714,32 +669,14 @@ export default function BrandStory() {
                     sizes="(max-width: 768px) 72vw, 34vw"
                   />
 
-<<<<<<< HEAD
                 
-=======
-                  <span className="story-visual-caption">
-                    {chapter.flavor}
-                  </span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
                 </div>
               ))}
             </div>
 
-<<<<<<< HEAD
           
 
            
-=======
-            <div className="story-artwork-label story-artwork-label-top">
-              100% NATURAL INSPIRATION
-            </div>
-
-            <div className="story-artwork-label story-artwork-label-bottom">
-              ROOTED IN REAL INGREDIENTS.
-              <br />
-              MADE FOR THE MOMENT.
-            </div>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
           </div>
         </div>
 
@@ -749,10 +686,7 @@ export default function BrandStory() {
               <div
                 className="story-progress-item"
                 key={chapter.number}
-<<<<<<< HEAD
                 aria-current={chapter.number === "01" ? "step" : undefined}
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
               >
                 <span className="story-progress-number">
                   {chapter.number}
@@ -762,17 +696,10 @@ export default function BrandStory() {
                   <span />
                 </span>
 
-<<<<<<< HEAD
-=======
-                <span className="story-progress-name">
-                  {chapter.eyebrow}
-                </span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
               </div>
             ))}
           </div>
 
-<<<<<<< HEAD
           <div className="story-scroll-hint" aria-hidden="true">
             <ArrowDown className="story-scroll-icon-desktop" size={15} strokeWidth={1.5} />
             <span className="story-scroll-text-desktop">SCROLL TO EXPLORE</span>
@@ -780,16 +707,6 @@ export default function BrandStory() {
           </div>
 
           
-=======
-          <div className="story-scroll-hint">
-            <ArrowDown size={15} strokeWidth={1.5} />
-            <span>SCROLL TO EXPLORE</span>
-          </div>
-
-          <span className="story-bottom-signature">
-            FRESHNESS, REIMAGINED.
-          </span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         </div>
       </div>
     </section>

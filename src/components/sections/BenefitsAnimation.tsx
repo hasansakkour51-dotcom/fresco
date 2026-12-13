@@ -19,11 +19,7 @@ export default function BenefitsAnimation() {
     const ctx = gsap.context(() => {
       const media = gsap.matchMedia();
 
-<<<<<<< HEAD
       media.add("(min-width: 701px) and (prefers-reduced-motion: no-preference)", () => {
-=======
-      media.add("(prefers-reduced-motion: no-preference)", () => {
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         const heading = section.querySelector(".benefits-heading");
         const intro = section.querySelector(".benefits-intro");
         const cards = section.querySelectorAll(".benefit-card");
@@ -84,7 +80,6 @@ export default function BenefitsAnimation() {
         };
       });
 
-<<<<<<< HEAD
       media.add("(max-width: 700px) and (prefers-reduced-motion: no-preference)", () => {
         const heading = section.querySelector(".benefits-heading");
         const intro = section.querySelector(".benefits-intro");
@@ -145,8 +140,6 @@ export default function BenefitsAnimation() {
         };
       });
 
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       media.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(
           section.querySelectorAll(

@@ -48,14 +48,7 @@ export default function ProductCollection() {
                   {product.number}
                 </div>
 
-<<<<<<< HEAD
                
-=======
-                <span className="collection-card-label">
-                  FRESCO / ORIGINALS
-                </span>
-
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
                 <div className="collection-image-wrap">
                   <Image
                     src={product.image}
@@ -68,13 +61,7 @@ export default function ProductCollection() {
                   />
                 </div>
 
-<<<<<<< HEAD
               
-=======
-                <span className="collection-vertical-text">
-                  PRESSED WITH PURPOSE
-                </span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
 
                 <div className="collection-flavor-mark" />
               </div>
@@ -82,13 +69,7 @@ export default function ProductCollection() {
               <div className="collection-card-info">
                 <div className="collection-card-title-row">
                   <div>
-<<<<<<< HEAD
                  
-=======
-                    <span className="collection-subtitle">
-                      {product.subtitle}
-                    </span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
                     <h3>{product.name}</h3>
                   </div>
 
@@ -119,14 +100,7 @@ export default function ProductCollection() {
           ))}
         </div>
 
-<<<<<<< HEAD
       
-=======
-        <div className="collection-bottom-note">
-          <span>THREE BLENDS, THREE DISTINCT PERSONALITIES.</span>
-          <span>FIND YOUR EVERYDAY FAVORITE.</span>
-        </div>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       </div>
     </section>
   );

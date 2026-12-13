@@ -85,14 +85,7 @@ export default function Preloader() {
             <span className="fresco-loader__registered">®</span>
           </div>
 
-<<<<<<< HEAD
          
-=======
-          <div className="fresco-loader__tagline">
-            <span>PURE BY NATURE.</span>
-            <span>BOLD BY FLAVOR.</span>
-          </div>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         </div>
 
         <div className="fresco-liquid" aria-hidden="true">
@@ -109,33 +102,18 @@ export default function Preloader() {
 
         <div className="fresco-loader__bottom">
           <div className="fresco-loader__flavors">
-<<<<<<< HEAD
           
             <i className="flavor-dot flavor-dot--red" />
             <i className="flavor-dot flavor-dot--orange" />
             <i className="flavor-dot flavor-dot--green" />
            
-=======
-            <span>POMEGRANATE</span>
-            <i className="flavor-dot flavor-dot--red" />
-            <i className="flavor-dot flavor-dot--orange" />
-            <i className="flavor-dot flavor-dot--green" />
-            <span>GREEN BLEND</span>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
           </div>
 
           <div className="fresco-loader__progress">
             <span />
           </div>
 
-<<<<<<< HEAD
         
-=======
-          <div className="fresco-loader__footer">
-            <span>CRAFTED FROM NATURE</span>
-            <span>AN EXPERIENCE IN MOTION</span>
-          </div>
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         </div>
       </div>
 

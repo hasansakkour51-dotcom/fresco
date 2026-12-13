@@ -352,7 +352,6 @@
   .benefits-glow { filter: blur(55px); }
   .benefit-card { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 }
-<<<<<<< HEAD
 
 
 /* Mobile benefits flow naturally with the page; no scroll-pinned sequence. */
@@ -402,5 +401,3 @@
     margin-top: 3px;
   }
 }
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
