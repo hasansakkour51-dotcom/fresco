@@ -1,0 +1,95 @@
+@import "sweetalert2/dist/sweetalert2.min.css";
+
+.swal2-container {
+  z-index: 1600 !important;
+}
+
+.fresco-swal-popup {
+  width: min(calc(100% - 32px), 430px) !important;
+  padding: 30px 28px 26px !important;
+  border: 1px solid rgba(24, 13, 25, 0.1) !important;
+  border-radius: 8px !important;
+  background: #fff3df !important;
+  color: #180d19 !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24) !important;
+  font-family: var(--font-body) !important;
+}
+
+.fresco-swal-icon {
+  margin: 0 auto 14px !important;
+  transform: scale(.82);
+}
+
+.fresco-swal-title {
+  margin: 0 !important;
+  color: #180d19 !important;
+  font-family: var(--font-display) !important;
+  font-size: clamp(25px, 5vw, 31px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.055em !important;
+}
+
+.fresco-swal-message {
+  margin: 10px auto 0 !important;
+  color: rgba(24, 13, 25, .68) !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+
+.fresco-swal-actions {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 9px !important;
+  width: 100% !important;
+  margin: 23px 0 0 !important;
+}
+
+.fresco-swal-confirm,
+.fresco-swal-cancel {
+  min-height: 46px !important;
+  margin: 0 !important;
+  padding: 11px 14px !important;
+  border-radius: 3px !important;
+  font: 700 11px/1.2 var(--font-body) !important;
+  cursor: pointer !important;
+  transition: background .2s ease, color .2s ease, border-color .2s ease !important;
+}
+
+.fresco-swal-confirm {
+  border: 1px solid #180d19 !important;
+  background: #180d19 !important;
+  color: #fff3df !important;
+}
+
+.fresco-swal-confirm:hover {
+  border-color: #b91f42 !important;
+  background: #b91f42 !important;
+}
+
+.fresco-swal-cancel {
+  border: 1px solid rgba(24, 13, 25, .2) !important;
+  background: transparent !important;
+  color: #180d19 !important;
+}
+
+.fresco-swal-cancel:hover {
+  border-color: rgba(24, 13, 25, .5) !important;
+  background: rgba(24, 13, 25, .05) !important;
+}
+
+@media (max-width: 480px) {
+  .fresco-swal-popup {
+    padding: 25px 20px 21px !important;
+  }
+
+  .fresco-swal-actions {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresco-swal-confirm,
+  .fresco-swal-cancel {
+    transition: none !important;
+  }
+}
