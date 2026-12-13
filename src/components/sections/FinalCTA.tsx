@@ -140,7 +140,11 @@ export default function FinalCTA() {
 
           <div className="final-cta-decoration">
             <span className="final-cta-decoration-line" />
+<<<<<<< HEAD
          
+=======
+            <span>YOUR NEXT FAVORITE IS A SIP AWAY.</span>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
           </div>
         </div>
 
@@ -229,7 +233,12 @@ export default function FinalCTA() {
             <span>
               © 2026 FRESCO. ALL RIGHTS RESERVED.
             </span>
+<<<<<<< HEAD
            
+=======
+            <span>MADE WITH A FRESH PERSPECTIVE.</span>
+            <span>FRESH THINKING, EVERY DAY.</span>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
           </div>
         </footer>
       </div>

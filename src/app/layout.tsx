@@ -2,7 +2,10 @@
 import type { Metadata, Viewport } from "next";
 
 import "./globals.css";
+<<<<<<< HEAD
 import "@/features/commerce/cart-feedback.css";
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
 import { CommerceProvider } from "@/features/commerce/CommerceProvider";
 
 const siteTitle = "FRESCO — Pure by Nature. Bold by Flavor.";

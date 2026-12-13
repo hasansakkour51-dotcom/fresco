@@ -13,10 +13,18 @@ export default function SocialProof() {
     <section className="social-proof-section" aria-labelledby="social-proof-title">
       <div className="social-proof-container">
         <div className="stockist-bar">
+<<<<<<< HEAD
           
           <div className="stockist-logos" aria-label="Concept retail and editorial partners">
             {partners.map((partner) => <span key={partner}>{partner}</span>)}
           </div>
+=======
+          <span className="social-proof-kicker">GOOD COMPANY, GOOD TASTE</span>
+          <div className="stockist-logos" aria-label="Concept retail and editorial partners">
+            {partners.map((partner) => <span key={partner}>{partner}</span>)}
+          </div>
+          <p className="social-proof-disclaimer">Fictional partner names used for this portfolio concept.</p>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         </div>
         <header className="reviews-heading">
           <div><h2 id="social-proof-title">A fresh take.<br /><em>Word gets around.</em></h2></div>
@@ -31,6 +39,10 @@ export default function SocialProof() {
             </article>
           ))}
         </div>
+<<<<<<< HEAD
+=======
+        <p className="social-proof-disclaimer social-proof-bottom-note">Illustrative testimonials and ratings created for the FRESCO showcase — not verified customer reviews.</p>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       </div>
     </section>
   );

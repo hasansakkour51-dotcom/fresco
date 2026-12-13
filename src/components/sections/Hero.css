@@ -705,6 +705,7 @@
   .experience-flavor-info {
     margin-top: 14px;
   }
+<<<<<<< HEAD
 }
 
 /* Mobile: direct horizontal flavor navigation, while page sections remain vertical. */
@@ -974,3 +975,6 @@
   .experience-scroll-icon--mobile { display: grid; }
   .experience-cue-mobile { display: inline; }
 }
+=======
+}
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005

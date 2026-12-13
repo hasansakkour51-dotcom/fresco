@@ -2,12 +2,19 @@
 "use client";
 
 import Image from "next/image";
+<<<<<<< HEAD
 import { ArrowDown, ArrowLeftRight, ArrowUpRight } from "lucide-react";
+=======
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
 import {
   useEffect,
   useRef,
   type PointerEvent,
+<<<<<<< HEAD
   type KeyboardEvent as ReactKeyboardEvent,
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
   type CSSProperties,
 } from "react";
 
@@ -74,8 +81,11 @@ export default function Hero() {
     y: number;
     target: HTMLElement;
   } | null>(null);
+<<<<<<< HEAD
   const swipeStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const mobileNavigateRef = useRef<((direction: -1 | 1) => void) | null>(null);
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -108,7 +118,10 @@ export default function Hero() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+<<<<<<< HEAD
     const isMobile = window.matchMedia("(max-width: 700px)").matches;
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
 
     let activeMotionTweens: gsap.core.Tween[] = [];
 
@@ -130,7 +143,11 @@ export default function Hero() {
           panel.removeAttribute("aria-hidden");
           panel.inert = false;
 
+<<<<<<< HEAD
           const action = panel.querySelector<HTMLButtonElement>(
+=======
+          const action = panel.querySelector<HTMLAnchorElement>(
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
             ".experience-action"
           );
 
@@ -148,6 +165,7 @@ export default function Hero() {
         return;
       }
 
+<<<<<<< HEAD
            // First flavor intro
            const intro = gsap.timeline({
             defaults: {
@@ -187,6 +205,40 @@ export default function Hero() {
               "-=0.5"
             );
           }
+=======
+      // First flavor intro
+      const intro = gsap.timeline({
+        defaults: {
+          ease: "power3.out",
+        },
+      });
+
+      intro
+        .from(
+          firstPanel.querySelectorAll(".experience-title-line"),
+          {
+            yPercent: 110,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.12,
+          }
+        )
+        .from(
+          [
+            firstPanel.querySelector(".flavor-subtitle"),
+            firstPanel.querySelector(".flavor-description"),
+            firstPanel.querySelector(".experience-action"),
+          ],
+          {
+            y: 25,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15,
+          },
+          "-=0.5"
+        );
+
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       // Keep continuous motion running only for the visible flavor.
       // Hidden panels no longer spend time animating off-screen.
       const activatePanelMotion = (panel: HTMLElement) => {
@@ -242,6 +294,7 @@ export default function Hero() {
         }
       };
 
+<<<<<<< HEAD
       if (isMobile) {
         let activeIndex = 0;
         const progressFill = section.querySelector<HTMLElement>(
@@ -332,6 +385,8 @@ export default function Hero() {
         return;
       }
 
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       activatePanelMotion(firstPanel);
 
       // Flavor journey
@@ -378,7 +433,11 @@ export default function Hero() {
               panel.setAttribute("aria-hidden", String(inactive));
               panel.inert = inactive;
 
+<<<<<<< HEAD
               const action = panel.querySelector<HTMLButtonElement>(
+=======
+              const action = panel.querySelector<HTMLAnchorElement>(
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
                 ".experience-action"
               );
 
@@ -387,6 +446,7 @@ export default function Hero() {
               }
             });
 
+<<<<<<< HEAD
             section.querySelectorAll<HTMLElement>("[data-flavor-step]").forEach((step, index) => {
               if (index === activeIndex) {
                 step.setAttribute("aria-current", "step");
@@ -395,11 +455,14 @@ export default function Hero() {
               }
             });
 
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
             updateNavbarTheme(flavors[activeIndex].id);
           },
         },
       });
 
+<<<<<<< HEAD
       mobileNavigateRef.current = (direction) => {
         const trigger = journey.scrollTrigger;
         if (!trigger) return;
@@ -419,6 +482,8 @@ export default function Hero() {
         });
       };
 
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       journey.to(
         firstPanel.querySelector(".experience-intro"),
         {
@@ -585,8 +650,11 @@ export default function Hero() {
       }
 
       activeMotionTweens.forEach((tween) => tween.kill());
+<<<<<<< HEAD
       mobileNavigateRef.current = null;
       swipeStartRef.current = null;
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       ctx.revert();
     };
   }, []);
@@ -695,6 +763,7 @@ export default function Hero() {
     );
   };
 
+<<<<<<< HEAD
   const handleSwipePointerDown = (event: PointerEvent<HTMLElement>) => {
     if (
       event.pointerType === "mouse" ||
@@ -747,11 +816,14 @@ export default function Hero() {
     }
   };
 
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
   return (
     <section
       ref={sectionRef}
       id="home"
       className="fresco-experience"
+<<<<<<< HEAD
       role="region"
       aria-roledescription="carousel"
       aria-label="FRESCO flavor showcase. Use the left and right arrow keys to change flavors."
@@ -760,6 +832,8 @@ export default function Hero() {
       onPointerUp={handleSwipePointerUp}
       onPointerCancel={() => { swipeStartRef.current = null; }}
       onKeyDown={handleSwipeKeyDown}
+=======
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
@@ -808,7 +882,13 @@ export default function Hero() {
               </div>
 
               <div className="experience-flavor-info">
+<<<<<<< HEAD
                 
+=======
+                <span className="flavor-copy-line flavor-subtitle">
+                  {flavor.subtitle}
+                </span>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
 
                 <p className="flavor-description">
                   {flavor.description}
@@ -867,7 +947,14 @@ export default function Hero() {
               </div>
             </div>
 
+<<<<<<< HEAD
            
+=======
+            <div className="flavor-bottom-line">
+              <span>FRESHLY PRESSED. FULL OF CHARACTER.</span>
+              <span>100% NATURAL · COLD PRESSED</span>
+            </div>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
           </div>
         );
       })}
@@ -877,7 +964,13 @@ export default function Hero() {
           FRESCO<span>.</span>
         </span>
 
+<<<<<<< HEAD
       
+=======
+        <span className="experience-topline-note">
+          ONE BOTTLE. THREE FLAVORS.
+        </span>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       </div>
 
       <div className="flavor-progress" aria-hidden="true">
@@ -885,6 +978,7 @@ export default function Hero() {
           <div className="flavor-progress__fill" />
         </div>
 
+<<<<<<< HEAD
         <div className="flavor-progress__labels" aria-hidden="true">
           {flavors.map((flavor, index) => (
             <span
@@ -907,6 +1001,21 @@ export default function Hero() {
         </div>
         <span className="experience-cue-desktop">SCROLL TO DISCOVER</span>
         <span className="experience-cue-mobile">SWIPE TO EXPLORE</span>
+=======
+        <div className="flavor-progress__labels">
+          <span>01</span>
+          <span>02</span>
+          <span>03</span>
+        </div>
+      </div>
+
+      <div className="experience-scroll-cue">
+        <div className="experience-scroll-icon">
+          <ArrowDown size={17} />
+        </div>
+
+        <span>SCROLL TO DISCOVER</span>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
       </div>
     </section>
   );

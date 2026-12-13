@@ -36,7 +36,11 @@ export default function CartDrawer() {
     <div className="commerce-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeCart(); }}>
       <aside className="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
         <header className="commerce-panel-header">
+<<<<<<< HEAD
           <div><h2 id="cart-title">Shopping bag <span>({cart.reduce((n, line) => n + line.quantity, 0)})</span></h2></div>
+=======
+          <div><span className="commerce-eyebrow">YOUR SELECTION</span><h2 id="cart-title">Shopping bag <span>({cart.reduce((n, line) => n + line.quantity, 0)})</span></h2></div>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
           <button className="commerce-icon-button" onClick={closeCart} aria-label="Close cart"><X size={21} /></button>
         </header>
 
@@ -65,7 +69,11 @@ export default function CartDrawer() {
             <button className="commerce-primary-button" onClick={checkout}>Proceed to checkout <span>↗</span></button>
             <span className="cart-demo-note">DEMO CHECKOUT · NO PAYMENT WILL BE TAKEN</span>
           </footer>
+<<<<<<< HEAD
         </> : <div className="cart-empty"><ShoppingBag size={34} strokeWidth={1.2} /><h3>Your bag is taking a breather.</h3><p>Choose a fresh favorite and it will appear here.</p><button className="commerce-primary-button" onClick={closeCart}>Explore the flavors</button></div>}
+=======
+        </> : <div className="cart-empty"><ShoppingBag size={34} strokeWidth={1.2} /><h3>Your bag is taking a breather.</h3><p>Choose a fresh favorite and it will appear here.</p><button className="commerce-primary-button" onClick={closeCart}>Explore the flavors <span>↗</span></button></div>}
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         {toast && <div className="commerce-toast" role="status">{toast}</div>}
       </aside>
     </div>

@@ -44,7 +44,12 @@ export default function Benefits() {
         <div className="benefits-glow benefits-glow-two" />
 
         <div className="benefits-topline">
+<<<<<<< HEAD
   
+=======
+          <span>THE FRESCO DIFFERENCE</span>
+          <span>A CLOSER LOOK AT WHAT GOES IN</span>
+>>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
         </div>
 
         <div className="benefits-content">
