@@ -136,7 +136,6 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
-<<<<<<< HEAD
 
 
 .fresco-experience:focus-visible,
@@ -144,5 +143,3 @@ img {
   outline: 2px solid var(--primary);
   outline-offset: -5px;
 }
-=======
->>>>>>> 6e7ddd93cbc64057bf904c11de995835a6c55005
